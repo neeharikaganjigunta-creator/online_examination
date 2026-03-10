@@ -1,0 +1,33 @@
+{% extends 'studentbase.html' %}
+
+{% block content %}
+<div style="max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px #ccc;">
+   <br> <br>
+   <br> <br>
+    <h3 >Payment History</h3>
+
+  <table class="table table-bordered table-striped table-sm">
+    <thead class="thead-light">
+        <br> <br> <br>
+        <br>
+        
+      <tr>
+        <th>Payment ID</th>
+        <th>Student ID</th>
+        <th>Amount</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for i in data %}
+      <tr>
+        <td>{{ i[0] }}</td>
+        <td>{{ i[1] }}</td>
+        <td>{{ i[2] }}</td>
+        <td>{{ i[3] }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

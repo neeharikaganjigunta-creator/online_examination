@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+*{
+    background-color: white;
+}
+.main{
+    display: flex;
+    flex-direction: row;
+    gap: 100px;
+    margin-left: 40%;
+    margin-top: 10%;
+     
+    
+}
+
+.first {
+    background-color:rgb(8, 193, 196);
+    padding: 5px;
+    border: none;
+    font-size: large;
+    border-radius: 10px;
+    
+}
+.first:hover{
+    background-color:rgb(84, 159, 225);
+    transform: scale(1.1);
+    padding: 5px;
+    border-radius: 10px;
+    
+}
+.sec{
+    color:black;
+    margin-top: 5%;
+    margin-left: 27%;
+}
+ 
+
+
+    </style>
+</head>
+<body>
+     
+
+    <h1 class="sec">Online Examination Fee Payment System</h1>
+     
+    <div class="main">
+       <a href="{{url_for('admininfo')}}"><button class="first">Admin</button></a>
+        <a href="{{url_for('studentinfo')}}"><button class="first">Student</button></a>
+    </div>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
+
