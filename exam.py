@@ -81,8 +81,6 @@ def studentlogin():
 
         try:
             cursor = mysql.connection.cursor()
-
-    
             query = "SELECT password FROM student WHERE studentid=%s AND username=%s"
             cursor.execute(query, (student_id, username))
             result = cursor.fetchone() 
@@ -262,7 +260,7 @@ def studentvalidate():
         session['user'] = username_db
         session['studentid'] = studentid_db
 
-        # Check if student has paid
+
         cursor = mysql.connection.cursor()
         cursor.execute("SELECT * FROM payments WHERE studentid=%s", [studentid_db])
         payment = cursor.fetchone()
@@ -550,28 +548,54 @@ def adminaddquestion():
 
 @app.route('/logout')
 def logout():
-    session.clear()  # removes everything
+    session.clear()  
     return redirect(url_for('home'))
+
+# @app.route('/payment', methods=['GET','POST'])
+# def payment():
+#     if 'studentid' not in session:
+#         return redirect(url_for('studentlogin'))
+
+#     studentid = session['studentid']
+
+    
+#     cursor = mysql.connection.cursor()
+#     cursor.execute("SELECT * FROM payments WHERE studentid=%s", [studentid])
+#     payment_data = cursor.fetchone()
+#     cursor.close()
+
+#     if payment_data:
+        
+#         flash("You have already completed the payment.")
+#         return redirect(url_for('studentdashboard'))
+
+#     if request.method == 'POST':
+#         amount = request.form['amount']
+#         today = date.today()
+
+#         cursor = mysql.connection.cursor()
+#         cursor.execute(
+#             "INSERT INTO payments(studentid,amount,payment_date) VALUES(%s,%s,%s)",
+#             (studentid, amount, today)
+#         )
+#         mysql.connection.commit()
+#         cursor.close()
+
+#         flash("Payment successful!")
+#         return redirect(url_for('studentdashboard'))
+
+#     return render_template('payment.html')
 
 @app.route('/payment', methods=['GET','POST'])
 def payment():
+
     if 'studentid' not in session:
         return redirect(url_for('studentlogin'))
 
     studentid = session['studentid']
 
-    
-    cursor = mysql.connection.cursor()
-    cursor.execute("SELECT * FROM payments WHERE studentid=%s", [studentid])
-    payment_data = cursor.fetchone()
-    cursor.close()
-
-    if payment_data:
-        
-        flash("You have already completed the payment.")
-        return redirect(url_for('studentdashboard'))
-
     if request.method == 'POST':
+
         amount = request.form['amount']
         today = date.today()
 
@@ -584,6 +608,7 @@ def payment():
         cursor.close()
 
         flash("Payment successful!")
+
         return redirect(url_for('studentdashboard'))
 
     return render_template('payment.html')

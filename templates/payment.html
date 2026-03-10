@@ -64,3 +64,30 @@ Pay Now
 
 </body>
 </html>
+
+<!-- @app.route('/payment', methods=['GET','POST'])
+def payment():
+
+    if 'studentid' not in session:
+        return redirect(url_for('studentlogin'))
+
+    studentid = session['studentid']
+
+    if request.method == 'POST':
+
+        amount = request.form['amount']
+        today = date.today()
+
+        cursor = mysql.connection.cursor()
+        cursor.execute(
+            "INSERT INTO payments(studentid,amount,payment_date) VALUES(%s,%s,%s)",
+            (studentid, amount, today)
+        )
+        mysql.connection.commit()
+        cursor.close()
+
+        flash("Payment successful!")
+
+        return redirect(url_for('studentdashboard'))
+
+    return render_template('payment.html') -->
